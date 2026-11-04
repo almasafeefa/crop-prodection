@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AagriCycle – Smart Farming Today, Healthy Soil Tomorrow</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1f4d2b;--leaf:#5fa33b;--cream:#faf6ea;--brown:#7a5232;--ink:#23301f;--card:#fff;--line:#e3dcc5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em;color:var(--forest)}
+a{color:var(--forest)}
+header{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.5rem;font:800 1.3rem Fraunces,serif;color:#fff;text-decoration:none}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+nav a{color:#e7f2d9;text-decoration:none;padding:.35rem .7rem;border-radius:999px;font-weight:600;font-size:.92rem}
+nav a:hover,nav a.on{background:var(--leaf);color:#fff}
+main{max-width:1050px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.page{display:none}.page.on{display:block}
+.hero{background:linear-gradient(180deg,#bfe3a1 0,#e9f3cf 45%,var(--cream) 46%);border-radius:24px;padding:2.5rem 1.5rem 2rem;position:relative;overflow:hidden}
+.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;opacity:.9}
+.hero>*{position:relative}.hero h1{font-size:clamp(2rem,5vw,3.4rem)}
+.tag{font:600 1.15rem Fraunces,serif;color:var(--brown)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.65rem 1.2rem;font:700 1rem 'Nunito Sans',sans-serif;cursor:pointer;background:var(--forest);color:#fff;text-decoration:none;margin:.25rem .25rem .25rem 0}
+.btn:hover{background:var(--leaf)}.btn.alt{background:var(--brown)}.btn.ghost{background:#fff;color:var(--forest);border:2px solid var(--forest)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem}
+.card .ic{font-size:2rem}
+label{display:block;font-weight:700;margin:.6rem 0 .2rem}
+input,select,textarea{width:100%;padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--leaf);outline-offset:1px}
+.row{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.pill{display:inline-block;background:#e8f2da;color:var(--forest);border-radius:999px;padding:.1rem .6rem;font-size:.82rem;font-weight:700;margin:0 .2rem .2rem 0}
+.disc{background:#fff3e0;border-left:5px solid var(--brown);padding:.7rem 1rem;border-radius:10px;font-size:.92rem;margin:1rem 0}
+.drop{border:3px dashed var(--leaf);border-radius:20px;padding:2rem 1rem;text-align:center;background:#f3f9e9;cursor:pointer}
+.drop.over{background:#dff0c6}
+.bar{height:10px;background:#e3dcc5;border-radius:9px;overflow:hidden;margin-top:.4rem}.bar i{display:block;height:100%;width:0;background:var(--leaf);transition:width .2s}
+.file{display:flex;gap:.8rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.6rem;margin:.5rem 0;flex-wrap:wrap}
+.file .th{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#eee;display:grid;place-items:center;font-size:1.6rem}
+.file .m{flex:1;min-width:160px;word-break:break-word}.small{font-size:.85rem;color:#5b6650}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+td,th{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.93rem}th{background:#e8f2da}
+dialog{border:0;border-radius:18px;padding:1rem;max-width:min(900px,94vw);width:100%}dialog::backdrop{background:#0008}
+dialog img,dialog iframe{width:100%;max-height:75vh;border:0;border-radius:10px}dialog iframe{height:70vh}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem 1rem;margin:.5rem 0}summary{font-weight:700;cursor:pointer}
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--forest);color:#fff;padding:.7rem 1.2rem;border-radius:999px;display:none;z-index:20}
+footer{background:var(--forest);color:#dcebc9;text-align:center;padding:1.5rem 1rem}footer b{font-family:Fraunces,serif;font-size:1.2rem;color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><a class="logo" href="#home"><svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#bfe3a1" stroke-width="3" stroke-dasharray="80 27"/><path d="M33 8l-1 6-5-2z" fill="#bfe3a1"/><path d="M20 27c-7-1-9-8-8-13 6 0 11 3 8 13z" fill="#5fa33b"/><path d="M5 31q15-6 30 0v3H5z" fill="#c9954f"/></svg>AagriCycle</a>
+<nav id="nav"></nav></header>
+<main>
+<section class="page" id="home">
+ <div class="hero"><h1>AagriCycle</h1><p><b>A Smart and Sustainable Crop Rotation Recommendation System for Improving Soil Health, Enhancing Crop Productivity, and Supporting Farmers for a Healthier Tomorrow.</b></p>
+ <p class="tag">“Smart Farming Today, Healthy Soil Tomorrow.”</p>
+ <a class="btn" href="#rotation">Get crop recommendations</a><a class="btn alt" href="#library">Explore crops</a><a class="btn ghost" href="#files">Upload CSP documents</a>
+ <svg viewBox="0 0 600 120" preserveAspectRatio="none"><path d="M0 60Q150 20 300 55T600 40V120H0z" fill="#8cc063"/><path d="M0 85Q150 55 300 80T600 70V120H0z" fill="#5fa33b"/><path d="M0 105Q300 80 600 100V120H0z" fill="#7a5232"/></svg><div style="height:60px"></div></div>
+ <h2 style="margin-top:2rem">Why crop rotation?</h2>
+ <p>Growing the same crop year after year drains the same nutrients and lets pests settle in. Rotating crops, especially adding pulses, restores nitrogen, breaks pest cycles and cuts fertilizer costs.</p>
+ <div class="grid">
+  <div class="card"><div class="ic">🔄</div><h3>Crop recommendations</h3><p>Tell us your soil, season and last crop. Get a rule-based next-crop plan.</p></div>
+  <div class="card"><div class="ic">📚</div><h3>Crop library</h3><p>Search 13 crops and compare them side by side.</p></div>
+  <div class="card"><div class="ic">🌍</div><h3>Soil and seasons</h3><p>Learn soil types, nutrients, and what to grow in Kharif, Rabi and Zaid.</p></div>
+  <div class="card"><div class="ic">📁</div><h3>CSP files</h3><p>Upload JPG, PNG, WEBP and PDF files, preview them, and download them again.</p></div>
+ </div>
+ <div class="card" style="margin-top:1.5rem;text-align:center"><h2>Let’s Build a Healthier Agricultural Future Together!</h2><a class="btn" href="#about">About our CSP project</a></div>
+</section>
+
+<section class="page" id="about"><h1>About our CSP project</h1>
+ <p>Continuous cultivation of the same crop can lead to nutrient depletion, soil degradation and pest problems. AagriCycle creates awareness about crop rotation as a way to keep soil healthy and farming sustainable.</p>
+ <div class="row"><div class="card"><h3>Problems we address</h3><ul><li>Same crop grown every season</li><li>Falling soil fertility, nutrient imbalance</li><li>More pests and diseases</li><li>Too much chemical fertilizer</li><li>Little awareness of rotation</li><li>Water and climate stress</li></ul></div>
+ <div class="card"><h3>Objectives</h3><ol><li>Educate farmers about crop rotation</li><li>Improve soil health awareness</li><li>Encourage sustainable practices</li><li>Suggest crop rotations</li><li>Reduce unnecessary fertilizer</li><li>Promote legumes</li><li>Share knowledge in rural communities</li></ol></div>
+ <div class="card"><h3>Methodology</h3><ul><li>Village visits and farmer talks</li><li>Awareness programmes and surveys</li><li>Soil health discussions</li><li>Crop rotation demonstrations</li><li>Feedback collection and reports</li></ul></div></div>
+ <h3 style="margin-top:1.2rem">Expected outcomes</h3><p>Higher farmer awareness, better soil management, and better decisions on what to grow next.</p></section>
+
+<section class="page" id="rotation"><h1>Crop rotation recommendations</h1>
+ <form id="rf" class="card"><div class="row">
+ <div><label>Farmer name (optional)</label><input id="rn"></div><div><label>Village or location</label><input id="rv"></div>
+ <div><label>Soil type</label><select id="rs"><option>Red</option><option>Black</option><option>Sandy</option><option>Clay</option><option>Loamy</option><option>Alluvial</option></select></div>
+ <div><label>Previous crop</label><select id="rp"></select></div>
+ <div><label>Preferred season</label><select id="rse"><option value="K">Kharif</option><option value="R">Rabi</option><option value="Z">Zaid</option></select></div>
+ <div><label>Irrigation</label><select id="ri"><option value="0">Rainfed</option><option value="1">Limited irrigation</option><option value="2">Good irrigation</option></select></div>
+ <div><label>Farming objective</label><select id="ro"><option value="fert">Improve soil fertility</option><option value="prod">Increase productivity</option><option value="pest">Reduce pest attacks</option><option value="soil">Improve soil health</option><option value="cost">Reduce fertilizer costs</option></select></div></div>
+ <button class="btn" style="margin-top:1rem">Get recommendations</button></form>
+ <div id="rout"></div>
+ <div class="disc"><b>Please note:</b> These are general guidelines, not yield predictions. Confirm with your local agricultural officer or KVK and your soil test report before deciding.</div></section>
+
+<section class="page" id="library"><h1>Crop library</h1>
+ <div class="row"><div><label>Search</label><input id="cq" placeholder="Try rice, black soil, Rabi…"></div>
+ <div><label>Season</label><select id="cs"><option value="">All</option><option value="K">Kharif</option><option value="R">Rabi</option><option value="Z">Zaid</option></select></div>
+ <div><label>Type</label><select id="cf"><option value="">All</option><option>Cereal</option><option>Pulse</option><option>Oilseed</option><option>Fibre</option><option>Cash crop</option></select></div></div>
+ <p class="small">Tick up to 3 crops to compare them.</p><div id="cmp"></div><div class="grid" id="cg"></div></section>
+
+<section class="page" id="soil"><h1>Soil health</h1>
+ <div class="row"><div class="card"><h3>Understanding soil</h3><p>Soil is minerals, organic matter, water, air and living organisms. Good structure lets roots and water move; fertility is the nutrients available to plants.</p></div>
+ <div class="card"><h3>Soil types</h3><p><b>Red:</b> light, drains fast, low nutrients.<br><b>Black:</b> holds moisture, good for cotton, soybean.<br><b>Sandy:</b> drains very fast.<br><b>Clay:</b> heavy, waterlogs.<br><b>Loamy:</b> balanced, best all-round.<br><b>Alluvial:</b> fertile river soil.</p></div>
+ <div class="card"><h3>Key nutrients</h3><p>Nitrogen (leaf growth), Phosphorus (roots), Potassium (strength), Calcium, Magnesium, Sulphur, and micronutrients such as zinc and iron.</p></div></div>
+ <h3 style="margin-top:1rem">Ways to improve soil</h3>
+ <p><span class="pill">Crop rotation</span><span class="pill">Green manuring</span><span class="pill">Compost</span><span class="pill">Vermicompost</span><span class="pill">Organic manure</span><span class="pill">Cover crops</span><span class="pill">Mulching</span><span class="pill">Less tillage</span></p>
+ <div class="card"><h3>Test before you fertilize</h3><p>A soil test shows what your field actually lacks, so you apply only what is needed. Under the Soil Health Card scheme, farmers get a card with nutrient status and fertilizer advice. Ask your local agriculture office or KVK.</p></div></section>
+
+<section class="page" id="seasons"><h1>Seasonal guide</h1><div class="grid">
+ <div class="card"><h3>☔ Kharif</h3><p><b>Crops:</b> rice, maize, groundnut, soybean, cotton, red gram, green gram, black gram, millets.<br><b>Sowing:</b> about June–July with monsoon.<br><b>Water:</b> rain mainly; rice needs most.<br><b>Tip:</b> sow after good rain; use pest-free seed.<br><b>Protection:</b> scout weekly, use traps and neem sprays first.</p></div>
+ <div class="card"><h3>❄️ Rabi</h3><p><b>Crops:</b> wheat, chickpea, mustard, sunflower, black gram.<br><b>Sowing:</b> about October–December.<br><b>Water:</b> irrigation or stored soil moisture.<br><b>Tip:</b> chickpea and mustard suit low water.<br><b>Protection:</b> watch for aphids and wilt.</p></div>
+ <div class="card"><h3>☀️ Zaid</h3><p><b>Crops:</b> short-duration green gram, maize, sunflower, vegetables.<br><b>Sowing:</b> about February–April.<br><b>Water:</b> needs assured irrigation.<br><b>Tip:</b> green gram fits between Rabi and Kharif.<br><b>Protection:</b> mulch against heat; watch for mites.</p></div></div>
+ <div class="disc">Actual sowing periods vary by region and weather. Check local advisories.</div></section>
+
+<section class="page" id="farming"><h1>Sustainable farming and FAQ</h1><div class="grid">
+ <div class="card"><h3>Integrated nutrient management</h3><p>Mix manure, compost and need-based fertilizer.</p></div>
+ <div class="card"><h3>Integrated pest management</h3><p>Rotation, resistant seed, traps, then targeted sprays.</p></div>
+ <div class="card"><h3>Water saving</h3><p>Drip irrigation, rainwater harvesting and mulching cut water use.</p></div>
+ <div class="card"><h3>Intercropping</h3><p>Red gram with groundnut or millets spreads risk and adds nitrogen.</p></div></div>
+ <h2 style="margin-top:1.5rem">Frequently asked questions</h2>
+ <details><summary>What is crop rotation?</summary>Growing different crops in a planned order on the same field across seasons.</details>
+ <details><summary>Why rotate crops?</summary>It restores nutrients, breaks pest and disease cycles, and reduces fertilizer cost.</details>
+ <details><summary>Which crops improve soil fertility?</summary>Pulses such as chickpea, green gram, black gram, red gram and groundnut fix nitrogen with root bacteria.</details>
+ <details><summary>What is green manure?</summary>Fast-growing crops like dhaincha or sunhemp that are ploughed into the soil to add organic matter and nitrogen.</details>
+ <details><summary>Why test soil?</summary>It tells you what is missing so you do not over- or under-fertilize.</details>
+ <details><summary>How can I use less fertilizer?</summary>Rotate with pulses, add compost, use soil test advice, and apply at the right time.</details></section>
+
+<section class="page" id="files"><h1>CSP project files</h1>
+ <p class="small">Files are saved inside this browser on this device (not on a server). Use “Download” and “Export” to keep or share them.</p>
+ <div class="card"><div class="row">
+ <div><label>Student name</label><input id="fn"></div><div><label>Roll number</label><input id="fr"></div>
+ <div><label>Village</label><input id="fv"></div><div><label>Activity date</label><input type="date" id="fd"></div>
+ <div><label>Category</label><select id="fc"></select></div></div>
+ <label>Description</label><textarea id="fx" rows="2"></textarea>
+ <div class="drop" id="drop" tabindex="0" style="margin-top:.8rem"><b>Drag and drop files here</b><br>or click to choose. JPG, PNG, WEBP or PDF, up to 10 MB each.<input type="file" id="fi" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" hidden></div>
+ <div class="bar"><i id="pb"></i></div></div>
+ <div class="row" style="margin-top:1rem"><div><label>Search</label><input id="fs" placeholder="Name, roll no., village, file…"></div><div><label>Filter by category</label><select id="ff"></select></div></div>
+ <p id="stats" class="small"></p><div id="fl"></div></section>
+
+<section class="page" id="survey"><h1>Farmer survey</h1>
+ <form id="sf" class="card"><div class="row"><div><label>Farmer name (optional)</label><input id="s1"></div><div><label>Village</label><input id="s2" required></div>
+ <div><label>Main crop</label><input id="s3"></div><div><label>Do you practise crop rotation?</label><select id="s4"><option>Yes</option><option>Sometimes</option><option>No</option></select></div>
+ <div><label>Would you like recommendations?</label><select id="s5"><option>Yes</option><option>No</option></select></div></div>
+ <label>Problems and suggestions</label><textarea id="s6" rows="2"></textarea>
+ <label><input type="checkbox" id="s7" style="width:auto"> I agree to save my name. (Leave unticked to stay anonymous.)</label>
+ <button class="btn">Save response</button><button type="button" class="btn ghost" id="sx">Export CSV</button></form>
+ <p id="ss"></p><div id="stbl"></div></section>
+
+<section class="page" id="resources"><h1>Resources</h1><div class="grid">
+ <div class="card"><h3>ICAR</h3><p>National agricultural research.</p><a href="https://icar.org.in" target="_blank" rel="noopener">icar.org.in</a></div>
+ <div class="card"><h3>Krishi Vigyan Kendra</h3><p>District farm advice and training.</p><a href="https://kvk.icar.gov.in" target="_blank" rel="noopener">kvk.icar.gov.in</a></div>
+ <div class="card"><h3>Soil Health Card</h3><p>Soil test reports and advice.</p><a href="https://soilhealth.dac.gov.in" target="_blank" rel="noopener">soilhealth.dac.gov.in</a></div>
+ <div class="card"><h3>IMD Agromet advisories</h3><p>Weather and farming advisories.</p><a href="https://mausam.imd.gov.in" target="_blank" rel="noopener">mausam.imd.gov.in</a></div></div>
+ <p class="small">Please verify links on the official sites before sharing them. Live weather needs an online service and is not included here.</p>
+ <h2>Contact</h2><p>AagriCycle CSP team – add your college and team details here.</p></section>
+</main>
+<footer><b>AagriCycle</b><br>“Smart Farming Today, Healthy Soil Tomorrow.”<br><span class="small" style="color:#dcebc9">Healthy Soil, Better Crops, Empowered Farmers, Sustainable Future.</span></footer>
+<dialog id="dlg"><div id="dc"></div><button class="btn" onclick="dlg.close()">Close</button></dialog><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pages=[['home','Home'],['about','About'],['rotation','Crop Rotation'],['library','Crop Library'],['soil','Soil Health'],['seasons','Seasons'],['farming','Farming & FAQ'],['survey','Survey'],['files','CSP Files'],['resources','Resources']];
+$('#nav').innerHTML=pages.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join('');
+function route(){const h=(location.hash||'#home').slice(1);const id=pages.some(p=>p[0]==h)?h:'home';document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));scrollTo(0,0);if(id=='files')listFiles();if(id=='survey')showSurvey()}
+addEventListener('hashchange',route);
+// ---- crop data: [name,emoji,sci,type,seasons,soils,water(0-2),sow,pests,note,rotation]
+const C=[
+['Rice','🌾','Oryza sativa','Cereal','K','Clay,Alluvial,Black',2,'Jun–Jul','Stem borer, blast','Needs standing water; heavy nitrogen feeder','Follow with green gram, black gram or chickpea'],
+['Wheat','🌾','Triticum aestivum','Cereal','R','Alluvial,Loamy,Black',1,'Nov','Rust, aphids','Cool-season cereal; irrigate at key stages','Follow with green gram or soybean'],
+['Maize','🌽','Zea mays','Cereal','K,R,Z','Loamy,Red,Alluvial',1,'Jun–Jul','Fall armyworm, stem borer','Heavy feeder, needs good drainage','Follow with soybean or chickpea'],
+['Groundnut','🥜','Arachis hypogaea','Oilseed','K,R','Sandy,Red,Loamy',0,'Jun–Jul','Leaf spot, white grub','Legume that fixes nitrogen; likes loose soil','Follow with cereals like millets or maize'],
+['Cotton','☁️','Gossypium hirsutum','Fibre','K','Black',1,'Jun–Jul','Pink bollworm, whitefly','Long season; deep black soil','Follow with chickpea or green gram'],
+['Soybean','🫘','Glycine max','Pulse','K','Black,Loamy,Red',1,'Jun–Jul','Girdle beetle, rust','Fixes nitrogen; oilseed-pulse','Follow with wheat or chickpea'],
+['Chickpea','🫛','Cicer arietinum','Pulse','R','Black,Loamy,Red',0,'Oct–Nov','Pod borer, wilt','Needs little water; fixes nitrogen','Follow with maize, rice or sorghum'],
+['Green gram','🫛','Vigna radiata','Pulse','K,Z','Loamy,Red,Sandy,Alluvial',0,'Jun–Jul / Mar','Yellow mosaic, aphids','Short 60–70 day crop; fits gaps','Follow with wheat, rice or maize'],
+['Black gram','🫛','Vigna mungo','Pulse','K,R','Black,Clay,Loamy',0,'Jun–Jul / Oct','Yellow mosaic, leaf spot','Tolerates heavy soils; fixes nitrogen','Follow with rice or wheat'],
+['Red gram','🫛','Cajanus cajan','Pulse','K','Red,Black,Loamy',0,'Jun–Jul','Pod borer, wilt','Deep rooted, long season; good intercrop','Follow with cereals; intercrop with millets'],
+['Millets','🌾','Pennisetum / Eleusine spp.','Cereal','K','Red,Sandy',0,'Jun–Jul','Shoot fly, downy mildew','Hardy and drought-tolerant','Follow with groundnut or pulses'],
+['Sunflower','🌻','Helianthus annuus','Oilseed','K,R,Z','Red,Black,Loamy',1,'Jun / Oct / Feb','Head borer, rust','Deep-rooted, flexible sowing','Follow with pulses'],
+['Mustard','🌼','Brassica juncea','Oilseed','R','Alluvial,Loamy,Sandy',0,'Oct','Aphids, white rust','Low water oilseed for Rabi','Follow with green gram or maize'],
+['Sugarcane','🎋','Saccharum officinarum','Cash crop','K,R,Z','Alluvial,Loamy,Black',2,'Jan–Mar','Red rot, top borer','12–18 month crop, very high water','Follow with a legume such as green gram']];
+const SN={K:'Kharif',R:'Rabi',Z:'Zaid'};
+$('#rp').innerHTML=C.map(c=>`<option>${c[0]}</option>`).join('')+'<option>Other</option>';
+// ---- recommender
+const FAM=n=>{const c=C.find(x=>x[0]==n);if(!c)return'';return c[3]};
+$('#rf').onsubmit=e=>{e.preventDefault();
+ const prev=$('#rp').value,pf=FAM(prev),soil=$('#rs').value,se=$('#rse').value,ir=+$('#ri').value,ob=$('#ro').value;
+ const follow={Cereal:['Pulse','Oilseed'],Pulse:['Cereal','Oilseed'],Oilseed:['Pulse','Cereal'],Fibre:['Pulse'],'Cash crop':['Pulse','Cereal'],'':['Pulse','Cereal']}[pf];
+ let r=C.filter(c=>c[0]!=prev&&c[0]!='Sugarcane'&&c[4].split(',').includes(se)&&c[6]<=ir).map(c=>{
+  let s=0,why=[];const fi=follow.indexOf(c[3]);
+  if(fi>=0){s+=4-fi;why.push(pf?`${c[3]} after ${pf.toLowerCase()} changes the crop family, which breaks pest and disease cycles.`:`${c[3]} is a good general choice.`)}
+  if(c[5].split(',').includes(soil)){s+=2;why.push(`Suits ${soil.toLowerCase()} soil.`)}else s-=2;
+  if(c[3]=='Pulse'&&['fert','soil','cost'].includes(ob)){s+=2;why.push('Pulses fix nitrogen, so they restore fertility and cut fertilizer cost.')}
+  if(ob=='pest'&&c[3]!=pf){s+=1}
+  if(ob=='prod'&&c[3]!='Pulse'){s+=1;why.push('Strong grain or oil yield potential when well managed.')}
+  return{c,s,why}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3);
+ const nm=$('#rn').value.trim(),vil=$('#rv').value.trim();
+ $('#rout').innerHTML=`<h2 style="margin-top:1.2rem">${nm?esc(nm)+', your':'Your'} suggestions${vil?' for '+esc(vil):''}</h2>`+(r.length?`<div class="grid">${r.map(({c,why})=>`<div class="card"><div class="ic">${c[1]}</div><h3>${c[0]}</h3>
+  <p><span class="pill">${SN[se]}</span><span class="pill">${['Low','Medium','High'][c[6]]} water</span></p>
+  <p><b>Rotation:</b> ${esc(prev)} → ${c[0]}</p><p><b>Why:</b> ${why.join(' ')}</p>
+  <p><b>Soil benefit:</b> ${c[3]=='Pulse'?'Adds nitrogen, improves structure.':c[3]=='Cereal'?'Fibrous roots improve soil structure; plan nutrients.':'Deep roots loosen soil; replenish phosphorus.'}</p>
+  <p><b>Nutrients:</b> ${c[3]=='Pulse'?'Little nitrogen; use phosphorus and rhizobium seed treatment.':'Use soil test advice; add compost and split nitrogen.'}</p>
+  <p><b>Pests:</b> ${esc(c[8])}. Scout weekly.</p><p class="small">Sow: ${c[7]}</p></div>`).join('')}</div>`:`<div class="card">No match for these choices. Try a different season or more irrigation, and ask your local KVK.</div>`)};
+// ---- library
+let sel=new Set();
+function lib(){const q=$('#cq').value.toLowerCase(),s=$('#cs').value,f=$('#cf').value;
+ $('#cg').innerHTML=C.filter(c=>(!s||c[4].includes(s))&&(!f||c[3]==f)&&c.join(' ').toLowerCase().includes(q)).map(c=>`<div class="card"><div class="ic">${c[1]}</div><h3>${c[0]}</h3><p class="small"><i>${c[2]}</i></p>
+ <p>${c[4].split(',').map(x=>`<span class="pill">${SN[x]}</span>`).join('')}<span class="pill">${c[3]}</span></p>
+ <p><b>Soil:</b> ${c[5].replace(/,/g,', ')}<br><b>Water:</b> ${['Low','Medium','High'][c[6]]}<br><b>Sowing:</b> ${c[7]}<br><b>Pests:</b> ${c[8]}<br><b>Notes:</b> ${c[9]}<br><b>Rotation:</b> ${c[10]}</p>
+ <label style="font-weight:600"><input type="checkbox" style="width:auto" ${sel.has(c[0])?'checked':''} onchange="tg('${c[0]}',this.checked)"> Compare</label></div>`).join('')}
+function tg(n,on){on?sel.add(n):sel.delete(n);if(sel.size>3){sel.delete(n);toast('Compare up to 3 crops');lib()}cmp()}
+function cmp(){const L=C.filter(c=>sel.has(c[0]));$('#cmp').innerHTML=L.length<2?'':`<table><tr><th></th>${L.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${[['Type',3],['Seasons',4],['Soil',5],['Water',6],['Sowing',7],['Pests',8],['Rotation',10]].map(([k,i])=>`<tr><th>${k}</th>${L.map(c=>`<td>${i==4?c[i].split(',').map(x=>SN[x]).join(', '):i==6?['Low','Medium','High'][c[i]]:i==5?c[i].replace(/,/g,', '):c[i]}</td>`).join('')}</tr>`).join('')}</table>`}
+['#cq','#cs','#cf'].forEach(s=>$(s).oninput=lib);lib();
+// ---- IndexedDB
+const CATS=['CSP Project Reports','Village Survey Reports','Farmer Interaction Photographs','Village Visit Photographs','Soil Awareness Activities','Crop Awareness Programmes','Agricultural Field Visits','Community Awareness Programmes','Farmer Feedback','Project Certificates','Attendance Records','Final Project Documentation','Other Documents'];
+$('#fc').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('#ff').innerHTML='<option value="">All categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+let db,mem=[];
+const open=new Promise(r=>{try{const q=indexedDB.open('aagricycle',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}});
+const tx=(m)=>db.transaction('f',m).objectStore('f');
+const all=()=>new Promise(r=>{if(!db)return r(mem);const q=tx('readonly').getAll();q.onsuccess=()=>r(q.result);q.onerror=()=>r(mem)});
+const put=o=>new Promise(r=>{if(!db){o.id=mem.length+1;mem.push(o);return r()}const q=tx('readwrite').add(o);q.onsuccess=q.onerror=()=>r()});
+const del=id=>new Promise(r=>{if(!db){mem=mem.filter(x=>x.id!=id);return r()}const q=tx('readwrite').delete(id);q.onsuccess=q.onerror=()=>r()});
+const OK={'image/jpeg':1,'image/png':1,'image/webp':1,'application/pdf':1},MAX=10*1048579;
+const sz=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.ceil(b/1024)+' KB';
+async function upload(files){await open;const meta={student:$('#fn').value.trim(),roll:$('#fr').value.trim(),village:$('#fv').value.trim(),date:$('#fd').value,cat:$('#fc').value,desc:$('#fx').value.trim()};
+ if(!meta.student||!meta.roll){toast('Enter student name and roll number first');return}
+ let n=0;const L=[...files];for(const f of L){
+  if(!OK[f.type]){toast(`${f.name}: only JPG, PNG, WEBP or PDF allowed`);continue}
+  if(f.size>MAX){toast(`${f.name} is over 10 MB`);continue}
+  await new Promise(res=>{const fr=new FileReader();fr.onprogress=e=>{if(e.lengthComputable)$('#pb').style.width=(e.loaded/e.total*100)+'%'};
+   fr.onload=async()=>{await put({...meta,name:f.name,type:f.type,size:f.size,at:new Date().toISOString(),blob:new Blob([fr.result],{type:f.type})});n++;res()};fr.onerror=()=>{toast('Could not read '+f.name);res()};fr.readAsArrayBuffer(f)})}
+ $('#pb').style.width='100%';setTimeout(()=>$('#pb').style.width='0',900);if(n)toast(`Uploaded ${n} file${n>1?'s':''}`);listFiles()}
+const dr=$('#drop');dr.onclick=()=>$('#fi').click();dr.onkeydown=e=>{if(e.key=='Enter')$('#fi').click()};
+$('#fi').onchange=e=>{upload(e.target.files);e.target.value=''};
+['dragover','dragenter'].forEach(v=>dr.addEventListener(v,e=>{e.preventDefault();dr.classList.add('over')}));
+['dragleave','drop'].forEach(v=>dr.addEventListener(v,e=>{e.preventDefault();dr.classList.remove('over')}));
+dr.addEventListener('drop',e=>upload(e.dataTransfer.files));
+const urls={};
+async function listFiles(){await open;const q=$('#fs').value.toLowerCase(),cf=$('#ff').value;const A=(await all()).sort((a,b)=>b.at.localeCompare(a.at));
+ const L=A.filter(f=>(!cf||f.cat==cf)&&[f.student,f.roll,f.village,f.name,f.desc].join(' ').toLowerCase().includes(q));
+ $('#stats').textContent=`${A.filter(f=>f.type.startsWith('image')).length} images, ${A.filter(f=>f.type=='application/pdf').length} PDFs, ${A.length} files in total`;
+ $('#fl').innerHTML=L.length?L.map(f=>{const u=urls[f.id]||(urls[f.id]=URL.createObjectURL(f.blob));return`<div class="file">${f.type.startsWith('image')?`<img class="th" src="${u}" alt="">`:'<div class="th">📄</div>'}
+ <div class="m"><b>${esc(f.name)}</b> <span class="small">${sz(f.size)}</span><br><span class="pill">${esc(f.cat)}</span><span class="small">${esc(f.student)} (${esc(f.roll)})${f.village?' · '+esc(f.village):''} · ${new Date(f.at).toLocaleString()}</span>${f.desc?`<br><span class="small">${esc(f.desc)}</span>`:''}</div>
+ <button class="btn ghost" onclick="view(${f.id})">Preview</button><a class="btn" download="${esc(f.name)}" href="${u}">Download</a><button class="btn alt" onclick="rm(${f.id})">Delete</button></div>`}).join(''):'<div class="card">No files yet. Drop your first photo or PDF above.</div>'}
+async function view(id){const f=(await all()).find(x=>x.id==id);const u=urls[id];$('#dc').innerHTML=f.type.startsWith('image')?`<img src="${u}" alt="${esc(f.name)}">`:`<iframe src="${u}" title="${esc(f.name)}"></iframe>`;dlg.showModal()}
+async function rm(id){if(!confirm('Delete this file?'))return;await del(id);delete urls[id];toast('Deleted');listFiles()}
+['#fs','#ff'].forEach(s=>$(s).oninput=listFiles);
+// ---- survey (saved in this browser)
+const SK='aagri_survey';const getS=()=>{try{return JSON.parse(localStorage.getItem(SK)||'[]')}catch(e){return window._s||[]}};
+const setS=a=>{try{localStorage.setItem(SK,JSON.stringify(a))}catch(e){window._s=a}};
+$('#sf').onsubmit=e=>{e.preventDefault();const a=getS();a.push({date:new Date().toISOString().slice(0,10),name:$('#s7').checked?$('#s1').value:'Anonymous',village:$('#s2').value,crop:$('#s3').value,rotation:$('#s4').value,wants:$('#s5').value,notes:$('#s6').value});setS(a);e.target.reset();toast('Response saved');showSurvey()};
+function showSurvey(){const a=getS();const c=k=>a.filter(x=>x.rotation==k).length;$('#ss').innerHTML=`<b>${a.length}</b> responses. Practise rotation: Yes ${c('Yes')}, Sometimes ${c('Sometimes')}, No ${c('No')}.`;
+ $('#stbl').innerHTML=a.length?`<table><tr><th>Date</th><th>Village</th><th>Crop</th><th>Rotation</th><th>Wants advice</th></tr>${a.map(x=>`<tr><td>${x.date}</td><td>${esc(x.village)}</td><td>${esc(x.crop)}</td><td>${x.rotation}</td><td>${x.wants}</td></tr>`).join('')}</table>`:''}
+$('#sx').onclick=()=>{const a=getS();if(!a.length)return toast('No responses to export yet');const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv=['date,name,village,crop,rotation,wants,notes',...a.map(x=>[x.date,x.name,x.village,x.crop,x.rotation,x.wants,x.notes].map(q).join(','))].join('\n');
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));l.download='aagricycle-survey.csv';l.click()};
+route();
+</script></body></html>
