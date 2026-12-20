@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSP Report – AgriCycle</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#1f4d2b;--leaf:#5fa33b;--cream:#faf6ea;--brown:#7a5232;--ink:#23301f;--line:#e3dcc5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em;color:var(--forest)}
+header{position:sticky;top:0;z-index:5;background:var(--forest);color:#fff;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;flex-wrap:wrap}
+.logo{font:800 1.3rem Fraunces,serif;color:#fff;text-decoration:none}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+nav a{color:#e7f2d9;text-decoration:none;padding:.35rem .7rem;border-radius:999px;font-weight:600;font-size:.92rem}
+nav a:hover,nav a.on{background:var(--leaf);color:#fff}
+main{max-width:1050px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0 1.25rem}
+.btn{display:inline-block;border:0;border-radius:999px;padding:.65rem 1.2rem;font:700 1rem 'Nunito Sans',sans-serif;cursor:pointer;background:var(--forest);color:#fff;text-decoration:none}
+.btn.alt{background:var(--brown)}
+.btn:hover{filter:brightness(1.12)}
+.btn:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+.note{font-size:.9rem;color:#5b6b55;margin-top:.75rem}
+</style></head>
+<body>
+<header>
+  <a class="logo" href="index.html">AagriCycle</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="photos_agri.html">Field Photos</a>
+    <a class="on" href="report.html">CSP Report</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h1>CSP Report</h1>
+    <p>The full Community Service Project report for AgriCycle: program book, chapters, weekly reports, and the website mini project.</p>
+    <div class="btns">
+      <a class="btn" href="agricycle-csp-report.pdf" target="_blank" rel="noopener">Open in new tab</a>
+      <a class="btn alt" href="agricycle-csp-report.pdf" download>Download PDF</a>
+    </div>
+    <iframe src="agricycle-csp-report.pdf" title="AgriCycle CSP Report"></iframe>
+    <p class="note">On a phone the preview may not show. Use Open in new tab or Download PDF instead.</p>
+  </div>
+</main>
+</body></html>
