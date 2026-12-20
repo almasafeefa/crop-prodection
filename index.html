@@ -119,7 +119,6 @@ footer{background:var(--forest);color:#dcebc9;text-align:center;padding:1.5rem 1
  <details><summary>How can I use less fertilizer?</summary>Rotate with pulses, add compost, use soil test advice, and apply at the right time.</details></section>
 
 <section class="page" id="files"><h1>CSP project files</h1>
- <div class="card" style="margin-bottom:1rem"><h3>📄 Community Service Project report</h3><p class="small">AgriCycle – full project report (46 pages, PDF). Opens on any phone or computer.</p><a class="btn" href="CSP-Report.pdf" target="_blank" rel="noopener">View report</a><a class="btn alt" href="CSP-Report.pdf" download>Download</a></div>
  <p class="small">Files are saved inside this browser on this device (not on a server). Use “Download” and “Export” to keep or share them.</p>
  <div class="card"><div class="row">
  <div><label>Student name</label><input id="fn"></div><div><label>Roll number</label><input id="fr"></div>
@@ -155,7 +154,7 @@ footer{background:var(--forest);color:#dcebc9;text-align:center;padding:1.5rem 1
 
 <section class="page" id="book"><h1>Program Book (CSP report)</h1>
  <p>The complete Community Service Project program book and report for AgriCycle: certificate, weekly reports, activity logs, permission letter, website details and photos (46 pages, PDF).</p>
- <p><a class="btn" href="program-book.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="program-book.pdf" download="AgriCycle-CSP-Program-Book.pdf">Download PDF</a><button class="btn ghost" id="bk" type="button">Show it here</button></p>
+ <p><a class="btn" href="CSP-Report.pdf" target="_blank" rel="noopener">Open PDF</a><a class="btn alt" href="CSP-Report.pdf" download="AgriCycle-CSP-Program-Book.pdf">Download PDF</a><button class="btn ghost" id="bk" type="button">Show it here</button></p>
  <p class="small">The file is about 14 MB, so it may take a little while to load on mobile data. If it does not appear below, use “Open PDF”.</p>
  <div id="bkv"></div></section>
 
@@ -176,7 +175,7 @@ const pages=[['home','Home'],['about','About'],['rotation','Crop Rotation'],['li
 $('#nav').innerHTML=pages.map(p=>`<a href="#${p[0]}">${p[1]}</a>`).join('');
 function route(){const h=(location.hash||'#home').slice(1);const id=pages.some(p=>p[0]==h)?h:'home';document.querySelectorAll('.page').forEach(s=>s.classList.toggle('on',s.id==id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+id));scrollTo(0,0);if(id=='files')listFiles();if(id=='survey')showSurvey()}
 function openPhoto(f){const i=f.querySelector('img');$('#dc').innerHTML='<img src="'+i.src+'" alt="'+i.alt+'"><p>'+i.alt+'</p>';dlg.showModal()}
-$('#bk').onclick=()=>{$('#bkv').innerHTML='<iframe src="program-book.pdf" title="Program book" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>'};
+$('#bk').onclick=()=>{$('#bkv').innerHTML='<iframe src="CSP-Report.pdf" title="Program book" style="width:100%;height:80vh;border:1px solid var(--line);border-radius:12px;background:#fff"></iframe>'};
 addEventListener('hashchange',route);
 // ---- crop data: [name,emoji,sci,type,seasons,soils,water(0-2),sow,pests,note,rotation]
 const C=[
@@ -253,11 +252,15 @@ dr.addEventListener('drop',e=>upload(e.dataTransfer.files));
 const urls={};
 async function listFiles(){await open;const q=$('#fs').value.toLowerCase(),cf=$('#ff').value;const A=(await all()).sort((a,b)=>b.at.localeCompare(a.at));
  const L=A.filter(f=>(!cf||f.cat==cf)&&[f.student,f.roll,f.village,f.name,f.desc].join(' ').toLowerCase().includes(q));
- $('#stats').textContent=`${A.filter(f=>f.type.startsWith('image')).length} images, ${A.filter(f=>f.type=='application/pdf').length} PDFs, ${A.length} files in total`;
- $('#fl').innerHTML=L.length?L.map(f=>{const u=urls[f.id]||(urls[f.id]=URL.createObjectURL(f.blob));return`<div class="file">${f.type.startsWith('image')?`<img class="th" src="${u}" alt="">`:'<div class="th">📄</div>'}
+ const BI={name:'AgriCycle-CSP-Report.pdf',cat:'CSP Project Reports',student:'AgriCycle CSP team',desc:'Complete Community Service Project report (46 pages): certificate, weekly reports, activity logs and photos.'};
+ const showBI=(!cf||cf==BI.cat)&&[BI.student,BI.name,BI.desc].join(' ').toLowerCase().includes(q);
+ const biHTML=showBI?`<div class="file"><div class="th">📄</div><div class="m"><b>${BI.name}</b> <span class="small">13.9 MB</span><br><span class="pill">${BI.cat}</span><span class="small">${BI.student} · Already uploaded</span><br><span class="small">${BI.desc}</span></div><button class="btn ghost" onclick="viewBI()">Preview</button><a class="btn" download="${BI.name}" href="CSP-Report.pdf">Download</a></div>`:'';
+ $('#stats').textContent=`${A.filter(f=>f.type.startsWith('image')).length} images, ${A.filter(f=>f.type=='application/pdf').length+1} PDFs, ${A.length+1} files in total`;
+ $('#fl').innerHTML=biHTML+(L.length?L.map(f=>{const u=urls[f.id]||(urls[f.id]=URL.createObjectURL(f.blob));return`<div class="file">${f.type.startsWith('image')?`<img class="th" src="${u}" alt="">`:'<div class="th">📄</div>'}
  <div class="m"><b>${esc(f.name)}</b> <span class="small">${sz(f.size)}</span><br><span class="pill">${esc(f.cat)}</span><span class="small">${esc(f.student)} (${esc(f.roll)})${f.village?' · '+esc(f.village):''} · ${new Date(f.at).toLocaleString()}</span>${f.desc?`<br><span class="small">${esc(f.desc)}</span>`:''}</div>
- <button class="btn ghost" onclick="view(${f.id})">Preview</button><a class="btn" download="${esc(f.name)}" href="${u}">Download</a><button class="btn alt" onclick="rm(${f.id})">Delete</button></div>`}).join(''):'<div class="card">No files yet. Drop your first photo or PDF above.</div>'}
+ <button class="btn ghost" onclick="view(${f.id})">Preview</button><a class="btn" download="${esc(f.name)}" href="${u}">Download</a><button class="btn alt" onclick="rm(${f.id})">Delete</button></div>`}).join(''):(showBI?'':'<div class="card">No files yet. Drop your first photo or PDF above.</div>'))}
 async function view(id){const f=(await all()).find(x=>x.id==id);const u=urls[id];$('#dc').innerHTML=f.type.startsWith('image')?`<img src="${u}" alt="${esc(f.name)}">`:`<iframe src="${u}" title="${esc(f.name)}"></iframe>`;dlg.showModal()}
+function viewBI(){$('#dc').innerHTML='<iframe src="CSP-Report.pdf" title="CSP report"></iframe><p class="small"><a href="CSP-Report.pdf" target="_blank" rel="noopener">Open in a new tab</a> if the preview does not show on your phone.</p>';dlg.showModal()}
 async function rm(id){if(!confirm('Delete this file?'))return;await del(id);delete urls[id];toast('Deleted');listFiles()}
 ['#fs','#ff'].forEach(s=>$(s).oninput=listFiles);
 // ---- survey (saved in this browser)
